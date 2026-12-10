@@ -324,7 +324,7 @@ const f=document.getElementById('f'),msg=document.getElementById('msg');
 const CAP=40, CNT='https://abacus.jasoncameron.dev', CKEY='/sturdysipper/founders-batch-v1';
 const dots=[...document.querySelectorAll('#batch i')], claimedEl=document.getElementById('claimed');
 function fill(n,popLast){n=Math.max(0,Math.min(CAP,n|0));dots.forEach((d,i)=>d.classList.toggle('on',i<n));if(popLast&&n>0){const d=dots[n-1];d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')}
-  const tc=document.getElementById('topcount');if(tc){tc.innerHTML='';if(n>0){const d=document.createElement('span');d.className='live';tc.append(d,document.createTextNode(n>=CAP?'All 40 claimed · waitlist open':n+(n===1?' person has':' people have')+' joined · '+(CAP-n)+' left'))}else tc.textContent='First batch: 40 units'}
+  const tc=document.getElementById('topcount');if(tc){tc.innerHTML='';if(n>0){const d=document.createElement('span');d.className='live';tc.append(d,document.createTextNode(n>=CAP?'40 of 40 claimed':n+' joined · '+(CAP-n)+' left'))}else tc.textContent='First batch: 40 units'}
   claimedEl.textContent=n>=CAP?'First batch is full. You can still join the waitlist. ':n+' of '+CAP+' spots claimed · '}
 fetch(CNT+'/get'+CKEY).then(r=>r.status===404?{value:0}:r.json()).then(j=>{if(typeof j.value==='number')fill(j.value)}).catch(()=>{});
 async function claim(){let done=false;try{done=localStorage.getItem('ss_claimed')==='1'}catch(_){}
