@@ -94,6 +94,7 @@ p{margin:0}img{display:block;max-width:100%}
 .price{font:400 clamp(64px,16vw,96px)/1 "DM Serif Display",serif;color:var(--peach);margin:16px 0 4px}
 .order .soft{color:#C7D6C8}
 .batch{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:20px;max-width:340px}.batch i{aspect-ratio:1;border-radius:50%;background:rgba(255,179,127,.22);border:1.5px solid rgba(255,179,127,.55)}
+.batch i{transition:background .4s,border-color .4s,transform .4s}.batch i.on{background:var(--orange);border-color:var(--orange)}.batch i.pop{animation:pop .7s ease}@keyframes pop{40%{transform:scale(1.5)}}@media(prefers-reduced-motion:reduce){.batch i.pop{animation:none}}
 .perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .perks li{display:flex;gap:12px;align-items:flex-start}
 .perks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
@@ -225,8 +226,8 @@ footer{padding:32px max(6vw,20px) calc(110px + var(--sa));color:var(--soft);font
       <p class="kicker" style="color:var(--peach)">Founders' batch</p>
       <h2>Only 40 in the first batch.</h2>
       <p class="soft" style="margin-top:12px">We print and assemble every unit ourselves, on our own printer, so the first run is small. The first 40 people on the list get the first chance to buy, in the order they joined.</p>
-      <div class="batch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="soft" style="font-size:14px;margin-top:8px">40 hand-printed units · ships early 2027</p>
+      <div class="batch" id="batch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="soft" style="font-size:14px;margin-top:8px"><b id="claimed" style="color:var(--peach)"></b>40 hand-printed units · ships early 2027</p>
       <p class="price">$24.99</p>
       <p class="soft">Planned launch price. Joining is free and charges nothing.</p>
       <ul class="perks">
@@ -319,6 +320,13 @@ const io1=new IntersectionObserver(e=>{heroVis=e[0].isIntersecting;setD()},{thre
 const io2=new IntersectionObserver(e=>{preVis=e[0].isIntersecting;setD()},{threshold:.1});io2.observe(pre);
 
 const f=document.getElementById('f'),msg=document.getElementById('msg');
+const CAP=40, CNT='https://abacus.jasoncameron.dev', CKEY='/sturdysipper/founders-batch-v1';
+const dots=[...document.querySelectorAll('#batch i')], claimedEl=document.getElementById('claimed');
+function fill(n,popLast){n=Math.max(0,Math.min(CAP,n|0));dots.forEach((d,i)=>d.classList.toggle('on',i<n));if(popLast&&n>0){const d=dots[n-1];d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')}
+  claimedEl.textContent=n>=CAP?'First batch is full. You can still join the waitlist. ':n+' of '+CAP+' spots claimed · '}
+fetch(CNT+'/get'+CKEY).then(r=>r.status===404?{value:0}:r.json()).then(j=>{if(typeof j.value==='number')fill(j.value)}).catch(()=>{});
+async function claim(){let done=false;try{done=localStorage.getItem('ss_claimed')==='1'}catch(_){}
+  if(done)return; try{const j=await fetch(CNT+'/hit'+CKEY).then(r=>r.json());if(typeof j.value==='number'){fill(j.value,true);try{localStorage.setItem('ss_claimed','1')}catch(_){}}}catch(_){}}
 const show=(t,good)=>{msg.textContent=t;msg.className='msg '+(good?'ok':'err')};
 // Paste your Formspree form address here (formspree.io → New form → copy the endpoint), e.g. "https://formspree.io/f/abcdwxyz"
 const FORM_ENDPOINT="https://formspree.io/f/mljngqnl";
@@ -331,7 +339,7 @@ f.addEventListener('submit',async e=>{
   try{
     if(!FORM_ENDPOINT){show("Signups open soon. Please check back in a few days!",false)}
     else{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(row)});
-      if(r.ok){show("You're on the list. We'll email "+email+" the moment preorders open. Thank you for believing in us.",true);f.reset()}else throw new Error('form '+r.status)}
+      if(r.ok){claim();show("You're on the list. We'll email "+email+" the moment preorders open. Thank you for believing in us.",true);f.reset()}else throw new Error('form '+r.status)}
   }catch(err){show("Sorry, that didn't save. Please try again.",false)}
   btn.disabled=false;btn.textContent='Join the preorder list';
 });
