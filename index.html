@@ -316,7 +316,7 @@ const io2=new IntersectionObserver(e=>{preVis=e[0].isIntersecting;setD()},{thres
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 const show=(t,good)=>{msg.textContent=t;msg.className='msg '+(good?'ok':'err')};
 // Paste your Formspree form address here (formspree.io → New form → copy the endpoint), e.g. "https://formspree.io/f/abcdwxyz"
-const FORM_ENDPOINT="";
+const FORM_ENDPOINT="https://formspree.io/f/mljngqnl";
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const email=document.getElementById('email').value.trim();
