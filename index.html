@@ -38,6 +38,12 @@ p{margin:0}img{display:block;max-width:100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:22px "DM Serif Display",serif;color:#F5F4EE;text-decoration:none}
 .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5BE38A;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(91,227,138,.6);animation:live 1.8s infinite}@keyframes live{70%{box-shadow:0 0 0 7px rgba(91,227,138,0)}}@media(prefers-reduced-motion:reduce){.live{animation:none}}
+.countbar{display:block;max-width:560px;margin:18px auto 0;padding:14px 18px;border-radius:20px;background:rgba(245,244,238,.1);border:1px solid rgba(255,179,127,.45);color:#F5F4EE;text-decoration:none}
+.cb-text{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;text-align:center}
+.cb-text b{font:400 26px/1.1 "DM Serif Display",serif;color:var(--peach)}
+.cb-text span#cb-sub{font-size:15px;color:#E3ECE2}
+.cb-track{display:block;height:8px;margin-top:10px;border-radius:8px;background:rgba(245,244,238,.15);overflow:hidden}
+.cb-track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#F26B21,#FFB37F);transition:width 1.2s ease}
 .pill{font-size:13px;font-weight:700;border:1px solid rgba(245,244,238,.3);border-radius:999px;padding:7px 12px;white-space:nowrap}
 .hero{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:center;padding-top:22px}
 .h-view{margin:0 -10px}
@@ -155,8 +161,12 @@ footer{padding:32px max(6vw,20px) calc(110px + var(--sa));color:var(--soft);font
       <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#F5F4EE" stroke-width="3"/><ellipse cx="20" cy="20" rx="10" ry="17" fill="none" stroke="#F26B21" stroke-width="3"/><rect x="15" y="15" width="10" height="15" rx="2.5" fill="#F5F4EE"/></svg>
       Sturdy Sipper
     </a>
-    <span class="pill" id="topcount">First batch: 40 units</span>
+    <span class="pill">Ships early 2027</span>
   </div>
+  <a class="countbar" href="#preorder" id="countbar">
+    <span class="cb-text"><span class="live"></span><b id="cb-n">Be one of the first 40</b><span id="cb-sub">Founders' batch is open</span></span>
+    <span class="cb-track"><i id="cb-fill"></i></span>
+  </a>
   <div class="hero">
     <h1 class="h-title">Every sip, <em>steady.</em></h1>
     <div class="h-view">
@@ -324,7 +334,10 @@ const f=document.getElementById('f'),msg=document.getElementById('msg');
 const CAP=40, CNT='https://abacus.jasoncameron.dev', CKEY='/sturdysipper/founders-batch-v1';
 const dots=[...document.querySelectorAll('#batch i')], claimedEl=document.getElementById('claimed');
 function fill(n,popLast){n=Math.max(0,Math.min(CAP,n|0));dots.forEach((d,i)=>d.classList.toggle('on',i<n));if(popLast&&n>0){const d=dots[n-1];d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')}
-  const tc=document.getElementById('topcount');if(tc){tc.innerHTML='';if(n>0){const d=document.createElement('span');d.className='live';tc.append(d,document.createTextNode(n>=CAP?'40 of 40 claimed':n+' joined · '+(CAP-n)+' left'))}else tc.textContent='First batch: 40 units'}
+  document.getElementById('cb-fill').style.width=(n/CAP*100)+'%';
+  const cn=document.getElementById('cb-n'),cs=document.getElementById('cb-sub'),dk=document.querySelector('.dock small');
+  if(n>=CAP){cn.textContent='All 40 claimed';cs.textContent='Join the waitlist for the next run';if(dk)dk.textContent='First batch full · waitlist open'}
+  else if(n>0){cn.textContent=n+(n===1?' person has':' people have')+' joined';cs.textContent='Only '+(CAP-n)+' of 40 spots left';if(dk)dk.textContent='Only '+(CAP-n)+' of 40 left'}
   claimedEl.textContent=n>=CAP?'First batch is full. You can still join the waitlist. ':n+' of '+CAP+' spots claimed · '}
 fetch(CNT+'/get'+CKEY).then(r=>r.status===404?{value:0}:r.json()).then(j=>{if(typeof j.value==='number')fill(j.value)}).catch(()=>{});
 async function claim(){let done=false;try{done=localStorage.getItem('ss_claimed')==='1'}catch(_){}
