@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E2618">
+<meta name="description" content="Sturdy Sipper: a self-leveling cup holder for push mowers, strollers and golf push carts. Join the preorder list.">
+<title>Sturdy Sipper preorder</title>
+<meta name="claude:search" content="A phone-first preorder site for Sturdy Sipper, a self-leveling gimbal cup holder for push mowers, strollers and golf push carts. Visitors swipe a studio-lit 360 view of the product, read short stories of where it rides along, see how it stays level and the $24.99 price, and join the preorder list with their email. Deep forest green stage with orange accents and cream sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE: warm, calm, a little proud; comfort and peace of mind.
+   IDEA: a studio product stage: the drink holder lit like a hero on a dark green set, spun by your thumb.
+   PICTURE: the rendered 360 turntable, swipeable, filling the phone's width.
+   COLOUR and TYPE: deck colours: forest #1F4D2B (deepened for the stage), orange #F26B21, cream #F5F4EE; DM Serif Display + DM Sans.
+   LAYOUT: phone first: stage, story moments, how it works, preorder card, FAQ, sticky bottom CTA. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F4EE,#0F1A14);--card:light-dark(#FFFFFF,#18271E);--ink:light-dark(#1B231D,#EEF0E8);
+--soft:light-dark(#5C625D,#AEB8AF);--forest:light-dark(#1F4D2B,#86CB9C);--stage:#0E2618;--orange:#F26B21;--peach:#FFB37F;
+--mint:light-dark(#E4ECDF,#1E3627);--line:light-dark(#DDDACE,#2A3D31);--sa:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,11vw,76px);letter-spacing:-.01em}h2{font-size:clamp(34px,8vw,52px)}h3{font-size:24px;line-height:1.15}
+em{font-style:italic;color:var(--peach)}
+p{margin:0}img{display:block;max-width:100%}
+.band{padding:clamp(56px,9vw,112px) max(6vw,20px)}
+.wrap{max-width:1120px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--orange);color:#fff;font:700 17px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px rgba(242,107,33,.7);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.viewer:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+
+/* stage */
+.stage{background:radial-gradient(120% 70% at 50% 58%,#22573A 0%,#143823 38%,var(--stage) 72%);color:#F5F4EE;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 16px) max(6vw,20px) 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:22px "DM Serif Display",serif;color:#F5F4EE;text-decoration:none}
+.pill{font-size:13px;font-weight:700;border:1px solid rgba(245,244,238,.3);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.hero{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:center;padding-top:22px}
+.h-view{margin:0 -10px}
+.hero .sub{color:#CFDCCF;font-size:18px;max-width:30em;margin:14px auto 0}
+.viewer{position:relative;width:min(100%,620px);aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:24px}
+.viewer:active{cursor:grabbing}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
+.glow{position:absolute;left:50%;top:52%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,179,127,.22),transparent 65%);pointer-events:none}
+.hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#E7EEE5;background:rgba(14,38,24,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
+.hint.gone{opacity:0}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#CFDCCF}
+.dial{width:min(100%,360px);margin:6px auto 0;height:4px;border-radius:4px;background:rgba(245,244,238,.15);overflow:hidden}
+.dial i{display:block;height:100%;width:0;background:var(--peach);border-radius:4px}
+.herocta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.herocta small{color:#B9C9BA;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(245,244,238,.08);border:1px solid rgba(245,244,238,.14);white-space:nowrap}
+
+/* story */
+.kicker{color:var(--orange);font-weight:700;font-size:15px;margin-bottom:12px}
+.lede{font-size:20px;color:var(--soft);margin-top:16px;max-width:32em}
+.moments{display:grid;gap:18px;margin-top:36px}
+.moment{display:grid;grid-template-columns:minmax(0,1fr);background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.moment .art{aspect-ratio:16/10;position:relative}
+.moment .art svg{width:100%;height:100%;display:block}
+.moment .txt{padding:22px 22px 26px}
+.moment .time{font-size:14px;font-weight:700;color:var(--orange)}
+.moment h3{margin:6px 0 8px}
+.moment p{color:var(--soft)}
+
+/* how */
+.how{background:var(--card)}
+.how-grid{display:grid;gap:32px}
+.levelbox{background:var(--stage);border-radius:28px;aspect-ratio:4/3;position:relative;overflow:hidden}
+.levelbox svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;gap:22px;margin-top:24px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step b{width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center;font-size:18px}
+.step p{color:var(--soft)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
+.spec{border-radius:20px;padding:18px;background:var(--bg)}
+.spec strong{display:block;font:400 30px/1.1 "DM Serif Display",serif;color:var(--forest);white-space:nowrap}
+.spec span{font-size:14px;color:var(--soft)}
+.honest{margin-top:20px;font-size:15px;color:var(--soft);padding:14px 16px;border-radius:16px;border:1px dashed var(--line)}
+
+/* team */
+.team{text-align:center}
+.team p{font-size:20px;color:var(--soft);max-width:30em;margin:18px auto 0}
+.sig{font:italic 26px "DM Serif Display",serif;color:var(--forest)!important;margin-top:22px!important}
+
+/* order */
+.order{background:var(--stage);color:#F5F4EE}
+.order-grid{display:grid;gap:28px}
+.price{font:400 clamp(64px,16vw,96px)/1 "DM Serif Display",serif;color:var(--peach);margin:16px 0 4px}
+.order .soft{color:#C7D6C8}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:flex-start}
+.perks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+form{background:var(--card);color:var(--ink);border-radius:28px;padding:24px 20px;display:grid;gap:16px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+label small{font-weight:400;color:var(--soft)}
+input,select{font:16px "DM Sans",sans-serif;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.uses label{display:block;font-weight:500;position:relative}
+.uses input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.uses span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-size:15px;text-align:center;padding:4px 8px;cursor:pointer}
+.uses input:checked+span{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent);font-weight:700}
+.uses input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft)}
+.check input{width:24px;min-height:24px;height:24px;flex:none;margin:0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--orange)}
+.msg{border-radius:16px;padding:14px 16px;font-size:15px;display:none}
+.msg.ok{display:block;background:var(--mint);color:var(--forest)}
+.msg.err{display:block;background:#FDE6DA;color:#8A3410}
+.fine{font-size:13px;color:var(--soft);text-align:center}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:400;color:var(--orange);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 20px}
+footer{padding:32px max(6vw,20px) calc(110px + var(--sa));color:var(--soft);font-size:14px;text-align:center}
+
+/* sticky bar */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sa));z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(14,38,24,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#F5F4EE;box-shadow:0 12px 40px -12px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .35s ease}
+.dock.on{transform:none}
+.dock b{font:400 22px "DM Serif Display",serif;color:var(--peach)}
+.dock small{display:block;font-size:12px;color:#B9C9BA}
+.dock .btn{min-height:48px;padding:0 22px;font-size:16px;box-shadow:none}
+
+@media(min-width:820px){
+  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"t v" "c v";align-content:center;text-align:left;padding-top:40px;column-gap:40px}
+  .h-title{grid-area:t;align-self:end}.h-view{grid-area:v;margin:0}.h-copy{grid-area:c}
+  .hero .sub{margin-left:0}.herocta{align-items:flex-start}.chips{justify-content:flex-start}
+  .moments{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .how-grid,.order-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px}
+  .specs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dock{left:50%;right:auto;width:440px;margin-left:-220px}
+}
+@media(prefers-reduced-motion:reduce){.dock,.hint,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="stage" id="top">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Sturdy Sipper">
+      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#F5F4EE" stroke-width="3"/><ellipse cx="20" cy="20" rx="10" ry="17" fill="none" stroke="#F26B21" stroke-width="3"/><rect x="15" y="15" width="10" height="15" rx="2.5" fill="#F5F4EE"/></svg>
+      Sturdy Sipper
+    </a>
+    <span class="pill">Ships early 2027</span>
+  </div>
+  <div class="hero">
+    <h1 class="h-title">Every sip, <em>steady.</em></h1>
+    <div class="h-view">
+      <div class="viewer" id="viewer" tabindex="0" role="img" aria-label="360 degree view of Sturdy Sipper. Swipe or use arrow keys to turn it.">
+        <div class="glow"></div>
+        <canvas id="cv"></canvas>
+        <div class="load" id="load">Loading 360 view…</div>
+        <div class="hint" id="hint"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe to spin</div>
+      </div>
+      <div class="dial" aria-hidden="true"><i id="dial"></i></div>
+    </div>
+    <div class="h-copy">
+      <p class="sub">A self-leveling cup holder for your mower, stroller or golf push cart. The handle tilts. Your drink doesn't.</p>
+      <div class="herocta">
+        <a class="btn" href="#preorder">Join the preorder list</a>
+        <small>$24.99 at launch · free to join · no payment today</small>
+      </div>
+    </div>
+  </div>
+  <div class="chips wrap"><span>Stays level on slopes</span><span>Clamps on by hand</span><span>Fits 16–38 mm bars</span><span>12 oz cans</span></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Made for the little moments</p>
+    <h2>The drink you were looking forward to, still there when you reach for it.</h2>
+    <p class="lede">No more balancing a can on the grass, wedging a coffee in a stroller net, or watching it tip on the cart path. Sturdy Sipper rides along and keeps it upright, so you can stop thinking about it.</p>
+    <div class="moments" id="moments"></div>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap how-grid">
+    <div class="levelbox" role="img" aria-label="Animated diagram: the handle tilts while the cup hangs level"><svg id="lv" viewBox="0 0 400 300"></svg></div>
+    <div>
+      <p class="kicker">How it stays level</p>
+      <h2>Gravity does the work.</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><div><h3>Two rings</h3><p>The cup hangs inside two pivoting rings, so it can swing side to side and front to back.</p></div></div>
+        <div class="step"><b>2</b><div><h3>Weight down low</h3><p>About 310 g of steel shot sealed in the cup's floor pulls it back to level, far below the pivots.</p></div></div>
+        <div class="step"><b>3</b><div><h3>Click it into place</h3><p>Tighten two hand knobs on any round or oval bar, then click the swivel in 30° steps to face you.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="specs">
+      <div class="spec"><strong>~33°</strong><span>of tilt it can follow on the tightest axis (44° on the other)</span></div>
+      <div class="spec"><strong>16–38 mm</strong><span>handlebars it clamps to</span></div>
+      <div class="spec"><strong>0 tools</strong><span>to put on or take off</span></div>
+      <div class="spec"><strong>14 cm</strong><span>across, about 26 × 14 × 15 cm overall</span></div>
+    </div>
+    <p class="honest">Honest note: Sturdy Sipper is a prototype. Tilt numbers come from our CAD model, and we're still testing printed parts. We'll share real-world results before launch. The 360 view is a 3D render of our current design.</p>
+  </div>
+</section>
+
+<section class="band team">
+  <div class="wrap">
+    <p class="kicker">Who's behind it</p>
+    <h2>Built by four students near Wheaton, Illinois.</h2>
+    <p>We designed every part, printed every prototype, and broke a few along the way. Sturdy Sipper is our first product, and every name on this list tells us we're building something people want.</p>
+    <p class="sig">Comfort and peace of mind, wherever you push.</p>
+  </div>
+</section>
+
+<section class="band order" id="preorder">
+  <div class="wrap order-grid">
+    <div>
+      <p class="kicker" style="color:var(--peach)">Preorder list</p>
+      <h2>Save your spot.</h2>
+      <p class="price">$24.99</p>
+      <p class="soft">Planned launch price. Joining is free and charges nothing.</p>
+      <ul class="perks">
+        <li>First to know when real preorders open</li>
+        <li>Launch updates, aiming for early 2027</li>
+        <li>Help choose what we test next</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label>Email<input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
+      <label>First name <small>(optional)</small><input id="name" type="text" autocomplete="given-name"></label>
+      <fieldset><legend>Where will it ride?</legend>
+        <div class="uses">
+          <label><input type="radio" name="use" value="Push mower" checked><span>Push mower</span></label>
+          <label><input type="radio" name="use" value="Stroller"><span>Stroller</span></label>
+          <label><input type="radio" name="use" value="Golf push cart"><span>Golf cart</span></label>
+          <label><input type="radio" name="use" value="Something else"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <label>How many?<select id="qty"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+      <label class="check"><input id="ok" type="checkbox">Email me launch updates. I can unsubscribe anytime.</label>
+      <button class="btn" type="submit">Join the preorder list</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      <p class="fine">No payment is taken. This list only tells us who's interested.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="faq">
+    <h2 style="margin-bottom:16px">Questions</h2>
+    <details><summary>Do I need tools to install it?</summary><p>No. Slide the jaw over your handle and tighten two hand knobs. Taking it off is the same in reverse.</p></details>
+    <details><summary>What drinks fit?</summary><p>It's sized for a standard 12 oz can, and we're designing it to hold bottles too. Big tumblers aren't supported yet.</p></details>
+    <details><summary>Will it stop every spill?</summary><p>It keeps the cup level as the handle tilts, up to about 33° on its tightest axis in our CAD model. A hard jolt can still slosh an open drink. We're testing prototypes now.</p></details>
+    <details><summary>What's it made of?</summary><p>Tough 3D-printed PETG or ASA plastic, stainless steel hardware, and rubber pads on the jaws so it won't scratch your handle.</p></details>
+    <details><summary>When does it ship? Do I pay now?</summary><p>We're aiming for early 2027. Joining the list is free; we'll email you when real preorders open.</p></details>
+  </div>
+</section>
+
+<footer>© 2026 Sturdy Sipper · A student-built product in development</footer>
+
+<div class="dock" id="dock"><div><b>$24.99</b><small>Free to join the list</small></div><a class="btn" href="#preorder">Save my spot</a></div>
+
+<script>
+{
+const NF=48, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), vw=document.getElementById('viewer');
+const hint=document.getElementById('hint'), load=document.getElementById('load'), dial=document.getElementById('dial');
+const imgs=new Array(NF); let got=0, cur=0, auto=!RM, last=0, idle=0;
+const ok=a=>a&&a.complete&&a.naturalWidth>0;
+function near(i){for(let k=0;k<NF;k++){const a=imgs[(i+k)%NF];if(ok(a))return a;const b=imgs[(i-k+NF)%NF];if(ok(b))return b}return null}
+function draw(){const f=Math.round(cur)%NF,im=near(f);dial.style.width=(f/(NF-1)*100)+'%';if(!im)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height)}
+function size(){const r=vw.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(r.width*d)||1;cv.height=Math.round(r.height*d)||1;draw()}
+const order=[];for(let s=24;s>=1;s=Math.floor(s/2))for(let i=0;i<NF;i+=s)if(!order.includes(i))order.push(i);
+order.forEach(i=>{const im=new Image();im.decoding='async';im.onload=()=>{got++;if(load.isConnected)load.remove();draw()};im.src='frames/f'+String(i).padStart(2,'0')+'.webp';imgs[i]=im});
+const ro=new ResizeObserver(size);ro.observe(vw);
+function tick(t){if(!auto&&idle&&!RM&&t-idle>4000){auto=true;idle=0}if(auto&&t-last>95){cur=(Math.round(cur)+1)%NF;last=t;draw()}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+let sx=null,sc=0;
+const stop=()=>{auto=false;idle=0;hint.classList.add('gone')};
+vw.addEventListener('pointerdown',e=>{sx=e.clientX;sc=cur;stop();try{vw.setPointerCapture(e.pointerId)}catch(_){}});
+vw.addEventListener('pointermove',e=>{if(sx===null)return;const w=vw.clientWidth||1;cur=((sc-(e.clientX-sx)/w*NF*0.9)%NF+NF)%NF;draw()});
+const up=()=>{if(sx!==null){sx=null;idle=performance.now()}};
+vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
+vw.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();idle=performance.now();cur=((Math.round(cur)+(e.key==='ArrowRight'?1:-1))%NF+NF)%NF;draw()}});
+
+const M=[
+ ['Saturday, 9 a.m.','The first warm mow of spring','Cold drink on the handle, not in the grass. You turn down the slope by the fence and it just hangs there, level, waiting for you.','#F2C76B','mower'],
+ ['Tuesday, 6:40 a.m.','The quiet stroller walk','Coffee within reach, baby asleep. The wheels thump over a curb and nothing splashes, so nobody wakes up.','#BFD8E8','stroller'],
+ ['Sunday, hole 7','The long walk up the hill','Your drink rides on the push cart through every bump on the path. One less thing to juggle between shots.','#CFE3B8','golf']];
+const FIG={mower:['<rect x="150" y="150" width="120" height="44" rx="10" fill="#1F4D2B"/><circle cx="165" cy="200" r="16" fill="#1B231D"/><circle cx="255" cy="200" r="16" fill="#1B231D"/><path d="M175 150 L110 80" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/>',110,66],
+ stroller:['<path d="M150 140 h110 a55 55 0 0 1 -110 0z" fill="#1F4D2B"/><path d="M150 140 a55 55 0 0 1 55 -55 v55z" fill="#2F6B3E"/><path d="M260 140 L300 80" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="205" r="14" fill="#1B231D"/><circle cx="245" cy="205" r="14" fill="#1B231D"/>',300,66],
+ golf:['<rect x="190" y="80" width="40" height="100" rx="14" fill="#1F4D2B"/><path d="M210 180 L170 205 M210 180 L250 205 M222 100 L285 70" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="205" r="12" fill="#1B231D"/><circle cx="250" cy="205" r="12" fill="#1B231D"/>',285,56]};
+const art=(c,k)=>{const [g,hx,hy]=FIG[k];return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="'+c+'"/><circle cx="335" cy="190" r="0"/><circle cx="60" cy="50" r="24" fill="#fff" opacity=".55"/><path d="M0 205 Q200 165 400 210 V250 H0z" fill="#1F4D2B" opacity=".2"/>'+g+'<g transform="translate('+hx+' '+hy+')"><ellipse cx="0" cy="0" rx="20" ry="7" fill="none" stroke="#F26B21" stroke-width="4"/><rect x="-11" y="-2" width="22" height="30" rx="4" fill="#1F4D2B"/><rect x="-9" y="-14" width="18" height="14" rx="3" fill="#D9DCDD"/></g></svg>'};
+document.getElementById('moments').innerHTML=M.map(m=>'<article class="moment"><div class="art">'+art(m[3],m[4])+'</div><div class="txt"><p class="time">'+m[0]+'</p><h3>'+m[1]+'</h3><p>'+m[2]+'</p></div></article>').join('');
+
+const lv=document.getElementById('lv');
+function lvl(a){const r=a*Math.PI/180,px=200,py=90,hx=px-150*Math.cos(r),hy=py-150*Math.sin(r);
+ lv.innerHTML='<line x1="'+hx.toFixed(1)+'" y1="'+hy.toFixed(1)+'" x2="'+(px-60*Math.cos(r)).toFixed(1)+'" y2="'+(py-60*Math.sin(r)).toFixed(1)+'" stroke="#AEB8AF" stroke-width="10" stroke-linecap="round"/>'+
+ '<g transform="rotate('+a.toFixed(1)+' '+px+' '+py+')"><line x1="'+(px-60)+'" y1="'+py+'" x2="'+(px-90)+'" y2="'+py+'" stroke="#F26B21" stroke-width="8"/><ellipse cx="'+px+'" cy="'+py+'" rx="58" ry="16" fill="none" stroke="#F26B21" stroke-width="7"/></g>'+
+ '<rect x="'+(px-34)+'" y="'+(py-4)+'" width="68" height="118" rx="12" fill="#2F6B3E"/><rect x="'+(px-28)+'" y="'+(py-30)+'" width="56" height="28" rx="6" fill="#D9DCDD"/>'+
+ '<ellipse cx="'+px+'" cy="'+py+'" rx="44" ry="11" fill="none" stroke="#FFB37F" stroke-width="6"/>'+
+ '<rect x="'+(px-30)+'" y="'+(py+92)+'" width="60" height="16" rx="6" fill="#163A24"/><text x="'+px+'" y="'+(py+160)+'" text-anchor="middle" fill="#CFDCCF" font-size="16" font-family="DM Sans,sans-serif">Handle at '+Math.round(Math.abs(a))+'°, cup stays level</text>'}
+let t0=null;function anim(t){if(t0===null)t0=t;lvl(Math.sin((t-t0)/1100)*18);requestAnimationFrame(anim)}
+if(RM)lvl(15);else requestAnimationFrame(anim);
+
+const dock=document.getElementById('dock'),pre=document.getElementById('preorder'),topS=document.getElementById('top');
+let heroVis=true,preVis=false;const setD=()=>dock.classList.toggle('on',!heroVis&&!preVis);
+const io1=new IntersectionObserver(e=>{heroVis=e[0].isIntersecting;setD()},{threshold:.15});io1.observe(topS);
+const io2=new IntersectionObserver(e=>{preVis=e[0].isIntersecting;setD()},{threshold:.1});io2.observe(pre);
+
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+const show=(t,good)=>{msg.textContent=t;msg.className='msg '+(good?'ok':'err')};
+// Paste your Formspree form address here (formspree.io → New form → copy the endpoint), e.g. "https://formspree.io/f/abcdwxyz"
+const FORM_ENDPOINT="";
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('Please enter a valid email address.',false);document.getElementById('email').focus();return}
+  const row={email,name:document.getElementById('name').value.trim(),qty:document.getElementById('qty').value,use:(f.querySelector('input[name=use]:checked')||{}).value||'',updates:document.getElementById('ok').checked,at:new Date().toString()};
+  const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Saving…';
+  try{
+    if(!FORM_ENDPOINT){show("Signups open soon. Please check back in a few days!",false)}
+    else{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(row)});
+      if(r.ok){show("You're on the list. We'll email "+email+" the moment preorders open. Thank you for believing in us.",true);f.reset()}else throw new Error('form '+r.status)}
+  }catch(err){show("Sorry, that didn't save. Please try again.",false)}
+  btn.disabled=false;btn.textContent='Join the preorder list';
+});
+}
+</script>
+</body>
+</html>
