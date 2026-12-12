@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sturdysipper.github.io/store/sitemap.xml

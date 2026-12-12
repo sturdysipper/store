@@ -1,364 +1,397 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E2618">
-<meta name="description" content="Sturdy Sipper: a self-leveling cup holder for push mowers, strollers and golf push carts. Join the preorder list.">
-<title>Sturdy Sipper preorder</title>
-<meta name="claude:search" content="A phone-first preorder site for Sturdy Sipper, a self-leveling gimbal cup holder for push mowers, strollers and golf push carts. Visitors swipe a studio-lit 360 view of the product, read short stories of where it rides along, see how it stays level and the $24.99 price, and join the preorder list with their email. Deep forest green stage with orange accents and cream sections.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
-<style>
-/* VOICE: warm, calm, a little proud; comfort and peace of mind.
-   IDEA: a studio product stage: the drink holder lit like a hero on a dark green set, spun by your thumb.
-   PICTURE: the rendered 360 turntable, swipeable, filling the phone's width.
-   COLOUR and TYPE: deck colours: forest #1F4D2B (deepened for the stage), orange #F26B21, cream #F5F4EE; DM Serif Display + DM Sans.
-   LAYOUT: phone first: stage, story moments, how it works, preorder card, FAQ, sticky bottom CTA. */
-:root{color-scheme:light dark;
---bg:light-dark(#F5F4EE,#0F1A14);--card:light-dark(#FFFFFF,#18271E);--ink:light-dark(#1B231D,#EEF0E8);
---soft:light-dark(#5C625D,#AEB8AF);--forest:light-dark(#1F4D2B,#86CB9C);--stage:#0E2618;--orange:#F26B21;--peach:#FFB37F;
---mint:light-dark(#E4ECDF,#1E3627);--line:light-dark(#DDDACE,#2A3D31);--sa:env(safe-area-inset-bottom,0px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(42px,11vw,76px);letter-spacing:-.01em}h2{font-size:clamp(34px,8vw,52px)}h3{font-size:24px;line-height:1.15}
-em{font-style:italic;color:var(--peach)}
-p{margin:0}img{display:block;max-width:100%}
-.band{padding:clamp(56px,9vw,112px) max(6vw,20px)}
-.wrap{max-width:1120px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--orange);color:#fff;font:700 17px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px rgba(242,107,33,.7);transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.viewer:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
-
-/* stage */
-.stage{background:radial-gradient(120% 70% at 50% 58%,#22573A 0%,#143823 38%,var(--stage) 72%);color:#F5F4EE;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 16px) max(6vw,20px) 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:22px "DM Serif Display",serif;color:#F5F4EE;text-decoration:none}
-.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5BE38A;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(91,227,138,.6);animation:live 1.8s infinite}@keyframes live{70%{box-shadow:0 0 0 7px rgba(91,227,138,0)}}@media(prefers-reduced-motion:reduce){.live{animation:none}}
-.countbar{display:block;max-width:560px;margin:18px auto 0;padding:14px 18px;border-radius:20px;background:rgba(245,244,238,.1);border:1px solid rgba(255,179,127,.45);color:#F5F4EE;text-decoration:none}
-.cb-text{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;text-align:center}
-.cb-text b{font:400 26px/1.1 "DM Serif Display",serif;color:var(--peach)}
-.cb-text span#cb-sub{font-size:15px;color:#E3ECE2}
-.cb-track{display:block;height:8px;margin-top:10px;border-radius:8px;background:rgba(245,244,238,.15);overflow:hidden}
-.cb-track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#F26B21,#FFB37F);transition:width 1.2s ease}
-.pill{font-size:13px;font-weight:700;border:1px solid rgba(245,244,238,.3);border-radius:999px;padding:7px 12px;white-space:nowrap}
-.hero{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:center;padding-top:22px}
-.h-view{margin:0 -10px}
-.hero .sub{color:#CFDCCF;font-size:18px;max-width:30em;margin:14px auto 0}
-.viewer{position:relative;width:min(100%,620px);aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:24px}
-.viewer:active{cursor:grabbing}
-.viewer canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
-.glow{position:absolute;left:50%;top:52%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,179,127,.22),transparent 65%);pointer-events:none}
-.hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#E7EEE5;background:rgba(14,38,24,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
-.hint.gone{opacity:0}
-.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#CFDCCF}
-.dial{width:min(100%,360px);margin:6px auto 0;height:4px;border-radius:4px;background:rgba(245,244,238,.15);overflow:hidden}
-.dial i{display:block;height:100%;width:0;background:var(--peach);border-radius:4px}
-.herocta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
-.herocta small{color:#B9C9BA;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-.chips span{font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(245,244,238,.08);border:1px solid rgba(245,244,238,.14);white-space:nowrap}
-
-/* story */
-.kicker{color:var(--orange);font-weight:700;font-size:15px;margin-bottom:12px}
-.lede{font-size:20px;color:var(--soft);margin-top:16px;max-width:32em}
-.moments{display:grid;gap:18px;margin-top:36px}
-.moment{display:grid;grid-template-columns:minmax(0,1fr);background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line)}
-.moment .art{aspect-ratio:16/10;position:relative}
-.moment .art img{width:100%;height:100%;object-fit:cover;display:block}
-.ai{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:500;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.moment .txt{padding:22px 22px 26px}
-.moment .time{font-size:14px;font-weight:700;color:var(--orange)}
-.moment h3{margin:6px 0 8px}
-.moment p{color:var(--soft)}
-
-/* how */
-.how{background:var(--card)}
-.how-grid{display:grid;gap:32px}
-.levelbox{background:var(--stage);border-radius:28px;aspect-ratio:4/3;position:relative;overflow:hidden}
-.levelbox svg{position:absolute;inset:0;width:100%;height:100%}
-.steps{display:grid;gap:22px;margin-top:24px}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
-.step b{width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center;font-size:18px}
-.step p{color:var(--soft)}
-.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
-.spec{border-radius:20px;padding:18px;background:var(--bg)}
-.spec strong{display:block;font:400 30px/1.1 "DM Serif Display",serif;color:var(--forest);white-space:nowrap}
-.spec span{font-size:14px;color:var(--soft)}
-.honest{margin-top:20px;font-size:15px;color:var(--soft);padding:14px 16px;border-radius:16px;border:1px dashed var(--line)}
-
-/* team */
-.team{text-align:center}
-.team p{font-size:20px;color:var(--soft);max-width:30em;margin:18px auto 0}
-.sig{font:italic 26px "DM Serif Display",serif;color:var(--forest)!important;margin-top:22px!important}
-
-/* order */
-.order{background:var(--stage);color:#F5F4EE}
-.order-grid{display:grid;gap:28px}
-.price{font:400 clamp(64px,16vw,96px)/1 "DM Serif Display",serif;color:var(--peach);margin:16px 0 4px}
-.order .soft{color:#C7D6C8}
-.batch{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:20px;max-width:340px}.batch i{aspect-ratio:1;border-radius:50%;background:rgba(255,179,127,.22);border:1.5px solid rgba(255,179,127,.55)}
-.batch i{transition:background .4s,border-color .4s,transform .4s}.batch i.on{background:var(--orange);border-color:var(--orange)}.batch i.pop{animation:pop .7s ease}@keyframes pop{40%{transform:scale(1.5)}}@media(prefers-reduced-motion:reduce){.batch i.pop{animation:none}}
-.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.perks li{display:flex;gap:12px;align-items:flex-start}
-.perks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-form{background:var(--card);color:var(--ink);border-radius:28px;padding:24px 20px;display:grid;gap:16px}
-label{font-weight:700;font-size:15px;display:grid;gap:6px}
-label small{font-weight:400;color:var(--soft)}
-input,select{font:16px "DM Sans",sans-serif;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
-.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.uses label{display:block;font-weight:500;position:relative}
-.uses input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.uses span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-size:15px;text-align:center;padding:4px 8px;cursor:pointer}
-.uses input:checked+span{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent);font-weight:700}
-.uses input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
-fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft)}
-.check input{width:24px;min-height:24px;height:24px;flex:none;margin:0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--orange)}
-.msg{border-radius:16px;padding:14px 16px;font-size:15px;display:none}
-.msg.ok{display:block;background:var(--mint);color:var(--forest)}
-.msg.err{display:block;background:#FDE6DA;color:#8A3410}
-.fine{font-size:13px;color:var(--soft);text-align:center}
-
-/* faq */
-.faq{max-width:780px;margin:0 auto}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:700;font-size:18px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:28px;font-weight:400;color:var(--orange);flex:none;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);padding:0 0 20px}
-footer{padding:32px max(6vw,20px) calc(110px + var(--sa));color:var(--soft);font-size:14px;text-align:center}
-
-/* sticky bar */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sa));z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(14,38,24,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#F5F4EE;box-shadow:0 12px 40px -12px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .35s ease}
-.dock.on{transform:none}
-.dock b{font:400 22px "DM Serif Display",serif;color:var(--peach)}
-.dock small{display:block;font-size:12px;color:#B9C9BA}
-.dock .btn{min-height:48px;padding:0 22px;font-size:16px;box-shadow:none}
-
-@media(min-width:820px){
-  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"t v" "c v";align-content:center;text-align:left;padding-top:40px;column-gap:40px}
-  .h-title{grid-area:t;align-self:end}.h-view{grid-area:v;margin:0}.h-copy{grid-area:c}
-  .hero .sub{margin-left:0}.herocta{align-items:flex-start}.chips{justify-content:flex-start}
-  .moments{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .how-grid,.order-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px}
-  .specs{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .dock{left:50%;right:auto;width:440px;margin-left:-220px}
-}
-@media(prefers-reduced-motion:reduce){.dock,.hint,.btn{transition:none}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sturdy Sipper | The self-leveling cup holder</title>
+<meta name="description" content="Every sip, sturdy. A self-leveling gimbal cup holder that keeps your drink level on golf carts, mowers, strollers and boats. Founders' batch of 40, reserve free.">
+<link rel="canonical" href="https://sturdysipper.github.io/store/">
+<meta name="theme-color" content="#F5F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sturdy Sipper">
+<meta property="og:title" content="Sturdy Sipper | The self-leveling cup holder">
+<meta property="og:description" content="Every sip, sturdy. A self-leveling gimbal cup holder that keeps your drink level on golf carts, mowers, strollers and boats. Founders' batch of 40, reserve free.">
+<meta property="og:url" content="https://sturdysipper.github.io/store/">
+<meta property="og:image" content="https://sturdysipper.github.io/store/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sturdy Sipper | The self-leveling cup holder">
+<meta name="twitter:description" content="Every sip, sturdy. A self-leveling gimbal cup holder that keeps your drink level on golf carts, mowers, strollers and boats. Founders' batch of 40, reserve free.">
+<meta name="twitter:image" content="https://sturdysipper.github.io/store/assets/img/og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Sturdy Sipper","url":"https://sturdysipper.github.io/store/","logo":"https://sturdysipper.github.io/store/apple-touch-icon.png","slogan":"Every sip, sturdy.","address":{"@type":"PostalAddress","addressLocality":"Wheaton","addressRegion":"IL","addressCountry":"US"}}
+</script>
 </head>
 <body>
-
-<section class="stage" id="top">
-  <div class="top">
-    <a class="logo" href="#top" aria-label="Sturdy Sipper">
-      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#F5F4EE" stroke-width="3"/><ellipse cx="20" cy="20" rx="10" ry="17" fill="none" stroke="#F26B21" stroke-width="3"/><rect x="15" y="15" width="10" height="15" rx="2.5" fill="#F5F4EE"/></svg>
-      Sturdy Sipper
-    </a>
-    <span class="pill">Ships early 2027</span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce" data-announce>
+  <a href="product.html#reserve"><span class="pulse" aria-hidden="true"></span><span data-announce-text>Only <strong>40</strong> founders' units. Reserve free</span><span aria-hidden="true">&rarr;</span></a>
+</div>
+<header class="site-header" data-header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Sturdy Sipper home"><img src="assets/img/logo.svg" alt="Sturdy Sipper" width="190" height="34"></a>
+    <ul class="nav-links"><li><a href="product.html">Shop</a></li><li><a href="index.html#how">How it works</a></li><li><a href="about.html">Who we are</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="product.html#reserve">Reserve</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-menu><span></span></button>
+    </div>
   </div>
-  <a class="countbar" href="#preorder" id="countbar">
-    <span class="cb-text"><span class="live"></span><b id="cb-n">Be one of the first 40</b><span id="cb-sub">Founders' batch is open</span></span>
-    <span class="cb-track"><i id="cb-fill"></i></span>
-  </a>
-  <div class="hero">
-    <h1 class="h-title">Every sip, <em>sturdy.</em></h1>
-    <div class="h-view">
-      <div class="viewer" id="viewer" tabindex="0" role="img" aria-label="360 degree view of Sturdy Sipper. Swipe or use arrow keys to turn it.">
-        <div class="glow"></div>
-        <canvas id="cv"></canvas>
-        <div class="load" id="load">Loading 360 view…</div>
-        <div class="hint" id="hint"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe to spin</div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">
+      <img src="assets/img/logo.svg" alt="Sturdy Sipper" width="168" height="30">
+      <button class="drawer-close" type="button" aria-label="Close menu" data-close>&times;</button>
+    </div>
+    <nav aria-label="Mobile"><a href="product.html">Shop</a><a href="index.html#how">How it works</a><a href="about.html">Who we are</a><a href="contact.html">Contact</a><a href="index.html#faq">FAQ</a></nav>
+    <div class="drawer-card">
+      <span class="tag orange">Founders' batch</span>
+      <p>40 units. $0 to reserve. First access on January 14.</p>
+      <a class="btn btn-primary btn-block" href="product.html#reserve">Reserve yours <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>The self-leveling cup holder</span>
+      <h1 class="h-xl">Every sip<span class="cm">,</span> <em class="s">sturdy.</em></h1>
+      <p class="lede">Bumpy cart paths, tilted mower handles, cracked sidewalks. Sturdy Sipper swings so your drink stays level and right where you left it.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"></div>
+      <img class="product" src="assets/img/product-hero-1200.webp" srcset="assets/img/product-hero-720.webp 720w, assets/img/product-hero-1200.webp 1200w" sizes="(min-width: 900px) 560px, 100vw" width="1200" height="1200" alt="" fetchpriority="high">
+      <span class="chip chip-a"><i></i>Stays level on bumps</span>
+      <span class="chip chip-b"><i></i>Tool-free clamp</span>
+    </div>
+    <div class="hero-cta" data-sticky-after>
+      <div class="row">
+        <a class="btn btn-primary" href="product.html#reserve">Reserve yours <span class="sub">&middot; $0 today</span></a>
+        <a class="btn btn-ghost" href="#demo">See it stay level</a>
       </div>
-      <div class="dial" aria-hidden="true"><i id="dial"></i></div>
-    </div>
-    <div class="h-copy">
-      <p class="sub">A self-leveling cup holder for your mower, stroller or golf push cart. The handle tilts. Your drink doesn't.</p>
-      <div class="herocta">
-        <a class="btn" href="#preorder">Join the preorder list</a>
-        <small>Founders' batch limited to 40 · $24.99 · no payment today</small>
-      </div>
-    </div>
-  </div>
-  <div class="chips wrap"><span>Stays level on slopes</span><span>Clamps on by hand</span><span>Fits 16–38 mm bars</span><span>12 oz cans</span></div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="kicker">Made for the little moments</p>
-    <h2>The drink you were looking forward to, still there when you reach for it.</h2>
-    <p class="lede">No more balancing a can on the grass, wedging a coffee in a stroller net, or watching it tip on the cart path. Sturdy Sipper rides along and keeps it upright, so you can stop thinking about it.</p>
-    <div class="moments" id="moments"></div>
-  </div>
-</section>
-
-<section class="band how">
-  <div class="wrap how-grid">
-    <div class="levelbox" role="img" aria-label="Animated diagram: the handle tilts while the cup hangs level"><svg id="lv" viewBox="0 0 400 300"></svg></div>
-    <div>
-      <p class="kicker">How it stays level</p>
-      <h2>Gravity does the work.</h2>
-      <div class="steps">
-        <div class="step"><b>1</b><div><h3>Two rings</h3><p>The cup hangs inside two pivoting rings, so it can swing side to side and front to back.</p></div></div>
-        <div class="step"><b>2</b><div><h3>Weight down low</h3><p>About 310 g of steel shot sealed in the cup's floor pulls it back to level, far below the pivots.</p></div></div>
-        <div class="step"><b>3</b><div><h3>Click it into place</h3><p>Tighten two hand knobs on any round or oval bar, then click the swivel in 30° steps to face you.</p></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="specs">
-      <div class="spec"><strong>~33°</strong><span>of tilt it can follow on the tightest axis (44° on the other)</span></div>
-      <div class="spec"><strong>16–38 mm</strong><span>handlebars it clamps to</span></div>
-      <div class="spec"><strong>0 tools</strong><span>to put on or take off</span></div>
-      <div class="spec"><strong>14 cm</strong><span>across, about 26 × 14 × 15 cm overall</span></div>
-    </div>
-    <p class="honest">Honest note: Sturdy Sipper is a prototype. Tilt numbers come from our CAD model, and we're still testing printed parts. We'll share real-world results before launch. The 360 view is a 3D render of our current design, and the lifestyle photos are AI-generated concept images, not photos of real customers.</p>
-  </div>
-</section>
-
-<section class="band team">
-  <div class="wrap">
-    <p class="kicker">Who's behind it</p>
-    <h2>Built by four students near Wheaton, Illinois.</h2>
-    <p>We designed every part, printed every prototype, and broke a few along the way. Sturdy Sipper is our first product, and every name on this list tells us we're building something people want.</p>
-    <p class="sig">Comfort and peace of mind, wherever you push.</p>
-  </div>
-</section>
-
-<section class="band order" id="preorder">
-  <div class="wrap order-grid">
-    <div>
-      <p class="kicker" style="color:var(--peach)">Founders' batch</p>
-      <h2>Only 40 in the first batch.</h2>
-      <p class="soft" style="margin-top:12px">We print and assemble every unit ourselves, on our own printer, so the first run is small. The first 40 people on the list get the first chance to buy, in the order they joined.</p>
-      <div class="batch" id="batch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="soft" style="font-size:14px;margin-top:8px"><b id="claimed" style="color:var(--peach)"></b>40 hand-printed units · ships early 2027</p>
-      <p class="price">$24.99</p>
-      <p class="soft">Planned launch price. Joining is free and charges nothing.</p>
-      <ul class="perks">
-        <li>First 40 on the list get first chance to buy</li>
-        <li>Launch updates, aiming for early 2027</li>
-        <li>Help choose what we test next</li>
+      <ul class="trust-mini">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No card needed</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Only 40 in the founders' batch</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Designed in Wheaton, IL</li>
       </ul>
     </div>
-    <form id="f" novalidate>
-      <label>Email<input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required></label>
-      <label>First name <small>(optional)</small><input id="name" type="text" autocomplete="given-name"></label>
-      <fieldset><legend>Where will it ride?</legend>
-        <div class="uses">
-          <label><input type="radio" name="use" value="Push mower" checked><span>Push mower</span></label>
-          <label><input type="radio" name="use" value="Stroller"><span>Stroller</span></label>
-          <label><input type="radio" name="use" value="Golf push cart"><span>Golf cart</span></label>
-          <label><input type="radio" name="use" value="Something else"><span>Something else</span></label>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Stays level on every bump</span><span>Clamps on by hand, no tools</span><span>Fits round and oval bars 16&ndash;38 mm</span><span>Holds a 12 oz can or a bottle</span><span>310 g of steel ballast keeps it steady</span><span>Designed and printed in Illinois</span>
+    <span>Stays level on every bump</span><span>Clamps on by hand, no tools</span><span>Fits round and oval bars 16&ndash;38 mm</span><span>Holds a 12 oz can or a bottle</span><span>310 g of steel ballast keeps it steady</span><span>Designed and printed in Illinois</span>
+  </div>
+</div>
+
+<!-- TRUST BADGES -->
+<section class="section tight bg-cream">
+  <div class="wrap">
+    <ul class="badges">
+      <li class="badge reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M3.5 3.5l17 17"/></svg></span><b>Reserve for $0</b><span>No card, no commitment. Decide at launch.</span></li>
+      <li class="badge reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><b>Tool-free setup</b><span>Two hand knobs. That's the whole install.</span></li>
+      <li class="badge reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span><b>Built by real people</b><span>Four founders near Wheaton, Illinois.</span></li>
+      <li class="badge reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg></span><b>Real answers</b><span>Ask us anything. We read every message.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCT SPOTLIGHT -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>Shop</span>
+      <h2 class="h-lg">One product. <em class="s">Done right.</em></h2>
+    </div>
+    <article class="spot reveal">
+      <a class="spot-media" href="product.html" aria-label="View Sturdy Sipper details">
+        <span class="tag orange">Founders' batch</span>
+        <div class="disc"></div>
+        <img src="assets/img/product-front-1000.webp" width="1000" height="1000" alt="Sturdy Sipper cup holder in forest green and orange, clamped to a bar" loading="lazy">
+      </a>
+      <div class="spot-body">
+        <div>
+          <h3>Sturdy Sipper</h3>
+          <p class="muted" style="margin-top:6px;font-weight:600">The self-leveling cup holder</p>
         </div>
-      </fieldset>
-      <label>How many?<select id="qty"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
-      <label class="check"><input id="ok" type="checkbox">Email me launch updates. I can unsubscribe anytime.</label>
-      <button class="btn" type="submit">Join the preorder list</button>
-      <div id="msg" class="msg" role="status" aria-live="polite"></div>
-      <p class="fine">No payment is taken. This list only tells us who's interested.</p>
-    </form>
+        <div class="price-row"><span class="price">$24.99</span><span class="price-note">Reserve now, pay $0 today</span></div>
+        <ul class="checks">
+          <li>Two-ring gimbal keeps your drink level</li>
+          <li>Clamps to round or oval bars from 16 to 38 mm</li>
+          <li>Holds a 12 oz can or a bottle</li>
+          <li>Tough PETG with stainless steel hardware</li>
+        </ul>
+        <div class="swatch-row"><span class="swatch" aria-hidden="true"></span>Color: Forest &amp; Orange</div>
+        <div class="meter low " data-meter>
+  <div class="meter-top"><span>Founders' batch</span><span class="count" data-count-label>40 units only</span></div>
+  <div class="meter-bar" aria-hidden="true"><i></i></div>
+  <p class="meter-note" data-count-note>The first 40 people on the list get first access on January 14.</p>
+</div>
+        <div class="row" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="product.html#reserve" style="flex:1 1 220px">Reserve yours <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-light" href="product.html" style="flex:1 1 160px">View details</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="band" id="faq">
-  <div class="faq">
-    <h2 style="margin-bottom:16px">Questions</h2>
-    <details><summary>Do I need tools to install it?</summary><p>No. Slide the jaw over your handle and tighten two hand knobs. Taking it off is the same in reverse.</p></details>
-    <details><summary>What drinks fit?</summary><p>It's sized for a standard 12 oz can, and we're designing it to hold bottles too. Big tumblers aren't supported yet.</p></details>
-    <details><summary>Will it stop every spill?</summary><p>It keeps the cup level as the handle tilts, up to about 33° on its tightest axis in our CAD model. A hard jolt can still slosh an open drink. We're testing prototypes now.</p></details>
-    <details><summary>What's it made of?</summary><p>Tough 3D-printed PETG or ASA plastic, stainless steel hardware, and rubber pads on the jaws so it won't scratch your handle.</p></details>
-    <details><summary>When does it ship? Do I pay now?</summary><p>We're aiming for early 2027. Joining the list is free; we'll email you when real preorders open.</p></details>
+<!-- TILT DEMO -->
+<section class="section bg-mist" id="demo">
+  <div class="wrap demo">
+    <div class="reveal">
+      <div class="demo-stage" data-tilt data-count="15" data-min="-21" data-max="21" data-src="assets/img/tilt-{i}.webp">
+        <div class="level-line" aria-hidden="true"></div>
+        <img src="assets/img/tilt-07.webp" width="800" height="800" alt="Sturdy Sipper with its clamp tilted while the cup hangs level" loading="lazy" data-tilt-base>
+        <div class="demo-readout" aria-live="polite">
+          <span class="readout">Bar <b data-bar-angle>0&deg;</b></span>
+          <span class="readout ok">Cup <b>Level</b></span>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <label class="sr-only" for="tilt-range">Tilt the bar</label>
+        <input id="tilt-range" class="tilt" type="range" min="0" max="14" step="1" value="7" data-tilt-range>
+        <div class="range-labels"><span>&larr; Tilt left</span><span>Drag me</span><span>Tilt right &rarr;</span></div>
+      </div>
+    </div>
+    <div class="demo-copy reveal d1">
+      <span class="eyebrow"><span class="dot"></span>The spill-proof test</span>
+      <h2 class="h-lg" style="margin-top:12px">Tilt the bar. <em class="s">Watch the cup.</em></h2>
+      <p class="lede" style="margin-top:16px">Drag the slider. The clamp and arm tip up to 21&deg; either way, but the cup hangs from two pivoting rings with its weight down low, so gravity pulls it right back to level.</p>
+      <ul class="checks">
+        <li>No batteries, no motors, nothing to charge</li>
+        <li>About 310 g of steel ballast sealed in the cup floor</li>
+        <li>Room to swing about 33&deg; to 44&deg;, depending on direction</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<footer>© 2026 Sturdy Sipper · A student-built product in development</footer>
+<!-- USE CASES -->
+<section class="section" id="uses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>Made for the ride</span>
+      <h2 class="h-lg">Wherever you roll, <em class="s">it rolls with you.</em></h2>
+    </div>
+    <div class="tiles">
+      <a class="tile big reveal" href="product.html#fit">
+        <img src="assets/img/life-golfcart-900.webp" srcset="assets/img/life-golfcart-900.webp 900w, assets/img/life-golfcart-1536.webp 1536w" sizes="(min-width: 900px) 520px, 78vw" alt="Sturdy Sipper clamped to a golf cart roof strut holding a cold can" loading="lazy" style="object-position:58% 50%">
+        <span class="concept">Concept image</span>
+        <div class="tile-body"><h3>Golf carts</h3><p>Cart-path bumps, meet a level drink.</p></div>
+      </a>
+      <a class="tile reveal d1" href="product.html#fit">
+        <img src="assets/img/life-mower-900.webp" alt="Sturdy Sipper on a push mower handle" loading="lazy" style="object-position:40% 50%">
+        <span class="concept">Concept image</span>
+        <div class="tile-body"><h3>Push mowers</h3><p>Mow the whole yard with a cold one in reach.</p></div>
+      </a>
+      <a class="tile reveal d2" href="product.html#fit">
+        <img src="assets/img/life-stroller-900.webp" alt="Sturdy Sipper on a stroller handlebar" loading="lazy" style="object-position:52% 50%">
+        <span class="concept">Concept image</span>
+        <div class="tile-body"><h3>Strollers</h3><p>Walk the block without the splash.</p></div>
+      </a>
+      <a class="tile reveal d1" href="product.html#fit">
+        <img src="assets/img/life-boat-900.webp" alt="Sturdy Sipper clamped to a pontoon boat rail on a lake" loading="lazy" style="object-position:45% 50%">
+        <span class="concept">Concept image</span>
+        <span class="tag light">Spring</span>
+        <div class="tile-body"><h3>Boats</h3><p>Calm water or a passing wake, your drink stays put.</p></div>
+      </a>
+      <a class="tile reveal d2" href="product.html#fit">
+        <img src="assets/img/life-golf-900.webp" alt="Sturdy Sipper on a golf push cart handle" loading="lazy" style="object-position:62% 50%">
+        <span class="concept">Concept image</span>
+        <div class="tile-body"><h3>Golf push carts</h3><p>Push 18 holes without a sticky bag.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-<div class="dock" id="dock"><div><b>$24.99</b><small>Only 40 in the first batch</small></div><a class="btn" href="#preorder">Save my spot</a></div>
+<!-- HOW IT WORKS -->
+<section class="section bg-cream" id="how">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow"><span class="dot"></span>How it works</span>
+      <h2 class="h-lg">Clamp. Drop. <em class="s">Sip.</em></h2>
+      <p class="lede">Three steps. No tools. Nothing to charge.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="step-media"><img src="assets/img/product-angle-1000.webp" width="1000" height="1000" alt="The two-jaw clamp and knobs" loading="lazy"></div>
+        <div class="step-body"><h3>Clamp it on</h3><p>Set the V-jaws on any round or oval bar from 16 to 38 mm and turn the two knobs by hand. No tools.</p></div>
+      </li>
+      <li class="step reveal d1">
+        <div class="step-media"><img src="assets/img/product-top-1000.webp" width="1000" height="1000" alt="Looking down into the cup inside its two rings" loading="lazy"></div>
+        <div class="step-body"><h3>Drop in your drink</h3><p>A 12 oz can or a bottle slides into the cup, and flexible grip fingers hold it snug.</p></div>
+      </li>
+      <li class="step reveal d2">
+        <div class="step-media"><img src="assets/img/product-tilted-1000.webp" width="1000" height="1000" alt="The clamp tilted while the cup stays level" loading="lazy"></div>
+        <div class="step-body"><h3>Ride, sip, repeat</h3><p>Hit the bumps. The cup swings to stay level, and your drink is right where you left it.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-<script>
-{
-const NF=48, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), vw=document.getElementById('viewer');
-const hint=document.getElementById('hint'), load=document.getElementById('load'), dial=document.getElementById('dial');
-const imgs=new Array(NF); let got=0, cur=0, auto=!RM, last=0, idle=0;
-const ok=a=>a&&a.complete&&a.naturalWidth>0;
-function near(i){for(let k=0;k<NF;k++){const a=imgs[(i+k)%NF];if(ok(a))return a;const b=imgs[(i-k+NF)%NF];if(ok(b))return b}return null}
-function draw(){const f=Math.round(cur)%NF,im=near(f);dial.style.width=(f/(NF-1)*100)+'%';if(!im)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height)}
-function size(){const r=vw.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(r.width*d)||1;cv.height=Math.round(r.height*d)||1;draw()}
-const order=[];for(let s=24;s>=1;s=Math.floor(s/2))for(let i=0;i<NF;i+=s)if(!order.includes(i))order.push(i);
-order.forEach(i=>{const im=new Image();im.decoding='async';im.onload=()=>{got++;if(load.isConnected)load.remove();draw()};im.src='frames/f'+String(i).padStart(2,'0')+'.webp';imgs[i]=im});
-const ro=new ResizeObserver(size);ro.observe(vw);
-function tick(t){if(!auto&&idle&&!RM&&t-idle>4000){auto=true;idle=0}if(auto&&t-last>95){cur=(Math.round(cur)+1)%NF;last=t;draw()}requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-let sx=null,sc=0;
-const stop=()=>{auto=false;idle=0;hint.classList.add('gone')};
-vw.addEventListener('pointerdown',e=>{sx=e.clientX;sc=cur;stop();try{vw.setPointerCapture(e.pointerId)}catch(_){}});
-vw.addEventListener('pointermove',e=>{if(sx===null)return;const w=vw.clientWidth||1;cur=((sc-(e.clientX-sx)/w*NF*0.9)%NF+NF)%NF;draw()});
-const up=()=>{if(sx!==null){sx=null;idle=performance.now()}};
-vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
-vw.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();idle=performance.now();cur=((Math.round(cur)+(e.key==='ArrowRight'?1:-1))%NF+NF)%NF;draw()}});
+<!-- FEATURES -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>The details</span>
+      <h2 class="h-lg">Small product. <em class="s">Serious engineering.</em></h2>
+    </div>
+    <ul class="features">
+      <li class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(-40 12 12)"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span><h3>Two-ring gimbal</h3><p>The cup hangs inside two rings that pivot on separate axes, the same idea that keeps a ship's compass level at sea.</p></li>
+      <li class="feature reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 7 0"/><path d="M6.5 9h11l1.6 11H4.9z"/></svg></span><h3>Weighted low</h3><p>About 310 g of steel BBs are sealed in the cup floor, 112 mm below the pivots. Low weight means a calm, level cup.</p></li>
+      <li class="feature reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/><circle cx="12" cy="12" r="3"/><path d="M10 8h4M10 16h4"/></svg></span><h3>Universal clamp</h3><p>A two-jaw V-clamp grips round or oval bars from 16 to 38 mm: cart struts, mower handles, stroller bars and boat rails.</p></li>
+      <li class="feature reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></span><h3>Click-swivel aim</h3><p>A 30&deg; click swivel points the cup right where your hand naturally goes.</p></li>
+      <li class="feature reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><h3>Tool-free, always</h3><p>Every adjustment happens by hand. Nothing to lose, nothing to charge, nothing to plug in.</p></li>
+      <li class="feature reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Built for outside</h3><p>Printed in tough PETG and put together with stainless steel hardware.</p></li>
+    </ul>
+  </div>
+</section>
 
-const M=[
- ['Saturday, 9 a.m.','The first warm mow of spring','Cold drink on the handle, not in the grass. You turn down the slope by the fence and it just hangs there, level, waiting for you.','#F2C76B','mower'],
- ['Tuesday, 6:40 a.m.','The quiet stroller walk','Coffee within reach, baby asleep. The wheels thump over a curb and nothing splashes, so nobody wakes up.','#BFD8E8','stroller'],
- ['Sunday, hole 7','The long walk up the hill','Your drink rides on the push cart through every bump on the path. One less thing to juggle between shots.','#CFE3B8','golf']];
-const FIG={mower:['<rect x="150" y="150" width="120" height="44" rx="10" fill="#1F4D2B"/><circle cx="165" cy="200" r="16" fill="#1B231D"/><circle cx="255" cy="200" r="16" fill="#1B231D"/><path d="M175 150 L110 80" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/>',110,66],
- stroller:['<path d="M150 140 h110 a55 55 0 0 1 -110 0z" fill="#1F4D2B"/><path d="M150 140 a55 55 0 0 1 55 -55 v55z" fill="#2F6B3E"/><path d="M260 140 L300 80" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="205" r="14" fill="#1B231D"/><circle cx="245" cy="205" r="14" fill="#1B231D"/>',300,66],
- golf:['<rect x="190" y="80" width="40" height="100" rx="14" fill="#1F4D2B"/><path d="M210 180 L170 205 M210 180 L250 205 M222 100 L285 70" stroke="#5C625D" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="205" r="12" fill="#1B231D"/><circle cx="250" cy="205" r="12" fill="#1B231D"/>',285,56]};
-const art=(c,k)=>{const [g,hx,hy]=FIG[k];return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="'+c+'"/><circle cx="335" cy="190" r="0"/><circle cx="60" cy="50" r="24" fill="#fff" opacity=".55"/><path d="M0 205 Q200 165 400 210 V250 H0z" fill="#1F4D2B" opacity=".2"/>'+g+'<g transform="translate('+hx+' '+hy+')"><ellipse cx="0" cy="0" rx="20" ry="7" fill="none" stroke="#F26B21" stroke-width="4"/><rect x="-11" y="-2" width="22" height="30" rx="4" fill="#1F4D2B"/><rect x="-9" y="-14" width="18" height="14" rx="3" fill="#D9DCDD"/></g></svg>'};
-document.getElementById('moments').innerHTML=M.map(m=>'<article class="moment"><div class="art"><img src="images/'+m[4]+'.webp" alt="'+m[1]+': Sturdy Sipper holding a can level on a '+({mower:'push mower',stroller:'stroller',golf:'golf push cart'}[m[4]])+' handle" loading="lazy" width="768" height="512"><span class="ai">AI-generated concept image</span></div><div class="txt"><p class="time">'+m[0]+'</p><h3>'+m[1]+'</h3><p>'+m[2]+'</p></div></article>').join('');
+<!-- RESEARCH / PROOF -->
+<section class="section bg-deep">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>Built from real conversations</span>
+      <h2 class="h-lg">We asked first. <em class="s">Then we built.</em></h2>
+      <p class="lede">Before we designed a single part, we interviewed the people who mow, push and ride. Here's what they told us.</p>
+    </div>
+    <ul class="stats">
+      <li class="stat reveal"><b data-countup="48">48%</b><span>have their own makeshift way to hold a drink</span></li>
+      <li class="stat reveal d1"><b data-countup="83">83%</b><span>mow their own lawn</span></li>
+      <li class="stat reveal d2"><b data-countup="75">75%</b><span>own and use a push mower</span></li>
+    </ul>
+    <p class="fine">From Sturdy Sipper customer interviews, 2026.</p>
+    <div class="price-callout reveal">
+      <p>Most people told us they'd pay $20 to $30 for a holder that really works. So we made it $24.99.</p>
+      <a class="btn btn-primary" href="product.html#reserve">Reserve yours <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
 
-const lv=document.getElementById('lv');
-function lvl(a){const r=a*Math.PI/180,px=200,py=90,hx=px-150*Math.cos(r),hy=py-150*Math.sin(r);
- lv.innerHTML='<line x1="'+hx.toFixed(1)+'" y1="'+hy.toFixed(1)+'" x2="'+(px-60*Math.cos(r)).toFixed(1)+'" y2="'+(py-60*Math.sin(r)).toFixed(1)+'" stroke="#AEB8AF" stroke-width="10" stroke-linecap="round"/>'+
- '<g transform="rotate('+a.toFixed(1)+' '+px+' '+py+')"><line x1="'+(px-60)+'" y1="'+py+'" x2="'+(px-90)+'" y2="'+py+'" stroke="#F26B21" stroke-width="8"/><ellipse cx="'+px+'" cy="'+py+'" rx="58" ry="16" fill="none" stroke="#F26B21" stroke-width="7"/></g>'+
- '<rect x="'+(px-34)+'" y="'+(py-4)+'" width="68" height="118" rx="12" fill="#2F6B3E"/><rect x="'+(px-28)+'" y="'+(py-30)+'" width="56" height="28" rx="6" fill="#D9DCDD"/>'+
- '<ellipse cx="'+px+'" cy="'+py+'" rx="44" ry="11" fill="none" stroke="#FFB37F" stroke-width="6"/>'+
- '<rect x="'+(px-30)+'" y="'+(py+92)+'" width="60" height="16" rx="6" fill="#163A24"/><text x="'+px+'" y="'+(py+160)+'" text-anchor="middle" fill="#CFDCCF" font-size="16" font-family="DM Sans,sans-serif">Handle at '+Math.round(Math.abs(a))+'°, cup stays level</text>'}
-let t0=null;function anim(t){if(t0===null)t0=t;lvl(Math.sin((t-t0)/1100)*18);requestAnimationFrame(anim)}
-if(RM)lvl(15);else requestAnimationFrame(anim);
+<!-- FOUNDERS -->
+<section class="section">
+  <div class="wrap">
+    <div class="founder-card reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Who we are</span>
+        <blockquote style="margin-top:14px">Four students near Wheaton, Illinois, on a mission to <em class="s">end the spilled drink.</em></blockquote>
+        <p class="muted" style="margin-top:16px">We interviewed people, designed a gimbal in Autodesk Fusion, then printed, tested and broke prototypes until the cup stayed level. Every founders' unit is 3D printed by us in small batches.</p>
+        <a class="link-arrow" href="about.html" style="margin-top:18px">Meet the team <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div>
+        <div class="team-row" aria-label="Joshua U, Shane M, Connor J and Caleb M">
+          <span class="mono o">JU</span><span class="mono g">SM</span><span class="mono c">CJ</span><span class="mono d">CM</span>
+        </div>
+        <p style="margin-top:14px;font-weight:700">Joshua, Shane, Connor &amp; Caleb</p>
+        <p class="muted" style="font-size:15px">Co-founders, Sturdy Sipper</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-const dock=document.getElementById('dock'),pre=document.getElementById('preorder'),topS=document.getElementById('top');
-let heroVis=true,preVis=false;const setD=()=>dock.classList.toggle('on',!heroVis&&!preVis);
-const io1=new IntersectionObserver(e=>{heroVis=e[0].isIntersecting;setD()},{threshold:.15});io1.observe(topS);
-const io2=new IntersectionObserver(e=>{preVis=e[0].isIntersecting;setD()},{threshold:.1});io2.observe(pre);
+<!-- FAQ -->
+<section class="section bg-cream" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow"><span class="dot"></span>Questions</span>
+      <h2 class="h-lg">Good questions. <em class="s">Straight answers.</em></h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Is reserving really free?</summary><div class="ans"><p>Yes. Reserving holds your place in line, with no card and no payment. On January 14, 2027 we'll email the founders' list a checkout link in the order people joined. You decide then.</p></div></details>
+      <details><summary>When will it ship?</summary><div class="ans"><p>We 3D print every unit ourselves, so founders' units ship in waves starting February 2027. That's our current estimate, and your launch email will have an honest date.</p></div></details>
+      <details><summary>Will it fit my golf cart, mower, stroller or boat?</summary><div class="ans"><p>If you have a round or oval bar between 16 and 38 mm thick (about 5/8 to 1 1/2 inches), it should clamp on. Quick test: wrap a string around the bar. Between 2 and 4.7 inches around is a fit. Not sure? <a href="contact.html">Ask us</a> with your model.</p></div></details>
+      <details><summary>What drinks fit?</summary><div class="ans"><p>A standard 12 oz can or a bottle. The cup opening is 78 mm (about 3 inches) across.</p></div></details>
+      <details><summary>Does it really keep my drink level?</summary><div class="ans"><p>That's the whole idea. The cup hangs from a two-ring gimbal with weight in its base, so it swings back to level when the bar tilts. It has room to swing about 33&deg; to 44&deg; depending on direction. It's a passive design, so a really sharp jolt can still slosh a very full drink.</p></div></details>
+      <details><summary>Can I cancel my reservation?</summary><div class="ans"><p>Of course. Just <a href="contact.html">send us a note</a> and we'll take you off the list.</p></div></details>
+      <details><summary>How much is shipping?</summary><div class="ans"><p>We'll confirm shipping in your launch email, before you pay anything.</p></div></details>
+    </div>
+  </div>
+</section>
 
-const f=document.getElementById('f'),msg=document.getElementById('msg');
-const CAP=40, CNT='https://abacus.jasoncameron.dev', CKEY='/sturdysipper/founders-batch-v1';
-const dots=[...document.querySelectorAll('#batch i')], claimedEl=document.getElementById('claimed');
-function fill(n,popLast){n=Math.max(0,Math.min(CAP,n|0));dots.forEach((d,i)=>d.classList.toggle('on',i<n));if(popLast&&n>0){const d=dots[n-1];d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')}
-  document.getElementById('cb-fill').style.width=(n/CAP*100)+'%';
-  const cn=document.getElementById('cb-n'),cs=document.getElementById('cb-sub'),dk=document.querySelector('.dock small');
-  if(n>=CAP){cn.textContent='All 40 claimed';cs.textContent='Join the waitlist for the next run';if(dk)dk.textContent='First batch full · waitlist open'}
-  else if(n>0){cn.textContent=n+(n===1?' person has':' people have')+' joined';cs.textContent='Only '+(CAP-n)+' of 40 spots left';if(dk)dk.textContent='Only '+(CAP-n)+' of 40 left'}
-  claimedEl.textContent=n>=CAP?'First batch is full. You can still join the waitlist. ':n+' of '+CAP+' spots claimed · '}
-fetch(CNT+'/get'+CKEY).then(r=>r.status===404?{value:0}:r.json()).then(j=>{if(typeof j.value==='number')fill(j.value)}).catch(()=>{});
-async function claim(){let done=false;try{done=localStorage.getItem('ss_claimed')==='1'}catch(_){}
-  if(done)return; try{const j=await fetch(CNT+'/hit'+CKEY).then(r=>r.json());if(typeof j.value==='number'){fill(j.value,true);try{localStorage.setItem('ss_claimed','1')}catch(_){}}}catch(_){}}
-const show=(t,good)=>{msg.textContent=t;msg.className='msg '+(good?'ok':'err')};
-// Paste your Formspree form address here (formspree.io → New form → copy the endpoint), e.g. "https://formspree.io/f/abcdwxyz"
-const FORM_ENDPOINT="https://formspree.io/f/mljngqnl";
-f.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const email=document.getElementById('email').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('Please enter a valid email address.',false);document.getElementById('email').focus();return}
-  const row={email,name:document.getElementById('name').value.trim(),qty:document.getElementById('qty').value,use:(f.querySelector('input[name=use]:checked')||{}).value||'',updates:document.getElementById('ok').checked,at:new Date().toString()};
-  const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Saving…';
-  try{
-    if(!FORM_ENDPOINT){show("Signups open soon. Please check back in a few days!",false)}
-    else{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(row)});
-      if(r.ok){claim();show("You're on the list. We'll email "+email+" the moment preorders open. Thank you for believing in us.",true);f.reset()}else throw new Error('form '+r.status)}
-  }catch(err){show("Sorry, that didn't save. Please try again.",false)}
-  btn.disabled=false;btn.textContent='Join the preorder list';
-});
-}
-</script>
+<!-- FINAL CTA -->
+<section class="section final bg-orange" data-sticky-stop>
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#163A22" stroke-width="2.2"><ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(-40 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(40 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#fff"/></svg>
+  <div class="wrap">
+    <h2 class="reveal">Join the movement&hellip; <em class="s">without spilling it!</em></h2>
+    <p class="lede reveal d1">40 founders' units. $0 to reserve. First access on January 14.</p>
+    <div class="final-actions reveal d2">
+      <div class="meter low " data-meter>
+  <div class="meter-top"><span>Founders' batch</span><span class="count" data-count-label>40 units only</span></div>
+  <div class="meter-bar" aria-hidden="true"><i></i></div>
+  <p class="meter-note" data-count-note>The first 40 people on the list get first access on January 14.</p>
+</div>
+      <a class="btn btn-primary btn-block" href="product.html#reserve">Reserve yours &middot; $0 today <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer" data-sticky-stop>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/img/logo-light.svg" alt="Sturdy Sipper" width="224" height="40">
+        <p class="tagline">Every sip, sturdy.</p>
+        <p>The self-leveling cup holder for golf carts, mowers, strollers and boats. Designed in Wheaton, Illinois.</p>
+      </div>
+      <div class="foot-news">
+        <h3>Get launch news</h3>
+        <p>Launch dates, founders' batch updates and the occasional spill test. No spam, ever.</p>
+        <form class="inline-form" data-form="newsletter" novalidate>
+          <label class="sr-only" for="news-email">Email address</label>
+          <input id="news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-orange" type="submit">Sign up</button>
+        </form>
+        <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="product.html">Sturdy Sipper</a></li>
+            <li><a href="index.html#how">How it works</a></li>
+            <li><a href="product.html#fit">Fit guide</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">Who we are</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="made"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Designed and built in Wheaton, Illinois</span>
+      <span>&copy; <span data-year>2026</span> Sturdy Sipper. All rights reserved.</span>
+      <span>Lifestyle photos are AI-generated concept images. Product images are 3D renders of our current prototype design.</span>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta" data-sticky aria-hidden="true">
+  <div class="s-info"><b>Sturdy Sipper &middot; $24.99</b><span data-sticky-note>Founders' batch &middot; $0 today</span></div>
+  <a class="btn btn-orange" href="product.html#reserve" tabindex="-1">Reserve <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div>
+<script src="assets/js/site.js?v=1" defer></script>
 </body>
 </html>
