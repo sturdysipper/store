@@ -166,6 +166,7 @@
         payload.use = use ? use.value : '';
         payload.qty = f.qty.value;
         payload.updates = f.updates && f.updates.checked ? 'yes' : 'no';
+        payload.interest_40oz = f.interest_40oz && f.interest_40oz.checked ? 'yes' : 'no';
         payload._subject = 'New founders reservation: ' + email;
       } else if (type === 'contact') {
         var name = (f.name.value || '').trim(), text = (f.message.value || '').trim();

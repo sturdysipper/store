@@ -26,7 +26,7 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Sturdy Sipper","description":"A self-leveling two-ring gimbal cup holder that clamps to round or oval bars from 16 to 38 mm and keeps a 12 oz can or bottle level on golf carts, mowers, strollers and boats.","brand":{"@type":"Brand","name":"Sturdy Sipper"},"image":["https://sturdysipper.github.io/store/assets/img/product-hero-1200.webp","https://sturdysipper.github.io/store/assets/img/product-front-1000.webp"],"offers":{"@type":"Offer","url":"https://sturdysipper.github.io/store/product.html","price":"24.99","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}}
 </script>
@@ -97,6 +97,10 @@
             <label for="r-email">Email</label>
             <input class="input" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
+          <label class="check">
+            <input type="checkbox" name="interest_40oz" value="yes">
+            <span>Also tell me if you make a 40 oz tumbler version.</span>
+          </label>
           <div class="row-2">
             <div class="field">
               <span class="label" id="qty-label">Quantity</span>
@@ -112,8 +116,8 @@
               <input class="input" id="r-name" name="name" type="text" autocomplete="given-name" placeholder="Alex">
             </div>
           </div>
-          <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer">
-            <input type="checkbox" name="updates" value="yes" style="width:20px;height:20px;margin-top:2px;accent-color:#1F4D2B">
+          <label class="check">
+            <input type="checkbox" name="updates" value="yes">
             <span>Also send me occasional build updates and spill tests.</span>
           </label>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -362,6 +366,6 @@
   <div class="s-info"><b>Sturdy Sipper &middot; $24.99</b><span data-sticky-note>Founders' batch &middot; $0 today</span></div>
   <a class="btn btn-orange" href="product.html#reserve" tabindex="-1">Reserve <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
-<script src="assets/js/site.js?v=1" defer></script>
+<script src="assets/js/site.js?v=2" defer></script>
 </body>
 </html>
