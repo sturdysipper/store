@@ -563,9 +563,10 @@ input[type="range"].tilt::-moz-range-thumb { width: 26px; height: 26px; border-r
   transition: opacity 0.4s;
 }
 .spin-hint.hide { opacity: 0; }
-.g-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
-.g-dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: #cfd3cb; cursor: pointer; transition: width 0.3s var(--ease), background-color 0.3s; }
-.g-dots button[aria-current="true"] { width: 26px; background: var(--ink); }
+.g-dots { display: flex; justify-content: center; gap: 0; margin-top: 6px; }
+/* 24px tap target (Google/WCAG target size); the visible dot is the 8px content box */
+.g-dots button { width: 24px; height: 24px; padding: 8px; box-sizing: border-box; background-clip: content-box; border-radius: 999px; border: 0; background-color: #cfd3cb; cursor: pointer; transition: width 0.3s var(--ease), background-color 0.3s; }
+.g-dots button[aria-current="true"] { width: 42px; background-color: var(--ink); }
 .g-thumbs { display: none; }
 .g-arrow { display: none; }
 .slide-label { position: absolute; left: 16px; top: 16px; z-index: 2; }
